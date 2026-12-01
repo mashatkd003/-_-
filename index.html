@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<title>Ніч в університеті</title>
+<title>Kodak: ціна інновацій</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +110,7 @@ button.step:hover { border-color: var(--muted); }
 .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .pick button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 8px; min-height: 44px; font-size: 14px; font-weight: 500; }
 .pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
-.vrow { display: grid; grid-template-columns: 110px 1fr 28px; gap: 10px; align-items: center; margin-top: 8px; font-size: 14px; }
+.vrow { display: grid; grid-template-columns: 150px 1fr 28px; gap: 10px; align-items: center; margin-top: 8px; font-size: 14px; }
 .vtrack { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
 .vtrack i { display: block; height: 100%; background: var(--accent); }
 .offl { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; color: var(--muted); align-items: center; }
@@ -147,7 +147,7 @@ button.step:hover { border-color: var(--muted); }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .sbody, .extra, .res2 { grid-template-columns: 1fr; }
   .band .count { display: none; }
-  .vrow { grid-template-columns: 90px 1fr 24px; }
+  .vrow { grid-template-columns: 110px 1fr 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -160,35 +160,34 @@ button.step:hover { border-color: var(--muted); }
 (function () {
   var HATS = [
     { id: 'blue0', name: 'Синій капелюх', short: 'Старт', focus: 'Організація', sec: 30, bg: '#2F5FD0', ink: '#FFFFFF',
-      say: '«Уявіть, що в п’ятницю ввечері університет у нашому розпорядженні до опівночі. Ми чекаємо 50 гостей, а в команді є 5 організаторів. Бюджету вистачить лише на одну подію. Що обираємо: кінофестиваль чи детективний квест-розслідування? Зараз пройдемо всі шість капелюхів, щоб спільно ухвалити рішення. Я координуватиму обговорення, а ви висловлюватимете свої думки».',
-      task: 'Ведучий задає мету й маршрут. Кожен фіксує свій початковий вибір.',
+      say: '«Ми маємо обрати стратегію майбутнього Kodak. Пройдемо шість етапів аналізу, після чого проголосуємо за остаточне рішення».',
+      task: 'Нагадування: початок 2000-х, Kodak живе з плівки, а цифрова фотографія зростає. Вибір: захищати традиційний бізнес чи інвестувати в цифру. Кожен фіксує свій початковий вибір.',
       phases: [['Організація процесу', 30]], notes: 'Чого ви очікуєте від обговорення?' },
     { id: 'white', name: 'Білий капелюх', short: 'Факти', focus: 'Факти', sec: 60, bg: '#F4F4F1', ink: '#17181C',
-      say: '«Маємо 50 гостей, 5 організаторів і час до опівночі. Якої інформації нам бракує для вибору? Назвіть по одному запитанню про кожну подію».',
-      task: 'Збираємо запитання, а не відповіді: по одному про кінофестиваль і по одному про квест.',
-      phases: [['Запитання про обидві події', 60]], notes: 'Запишіть запитання, яких бракує' },
+      say: '«Яких фактів нам бракує? Які витрати потребуватимуть цифрові технології? Що відбувається з попитом на фотоплівку?»',
+      task: 'Лише факти й запитання, без оцінок і висновків.',
+      phases: [['Яких фактів бракує', 60]], notes: 'Яких фактів бракує?' },
     { id: 'red', name: 'Червоний капелюх', short: 'Емоції', focus: 'Емоції', sec: 45, bg: '#C23A3A', ink: '#FFFFFF',
-      say: '«Ви отримали два запрошення на той самий вечір. Яке відкриєте першим? Назвіть емоцію, яка стала вирішальною».',
+      say: '«Уявіть, що ви працівник Kodak, який 20 років працює з фотоплівкою. Як ви ставитеся до можливого переходу на цифрові технології? Які емоції викликає це рішення?»',
       task: 'Лише емоції й інтуїція. Пояснювати й виправдовувати їх не потрібно.',
-      phases: [['Емоція, яка стала вирішальною', 45]], notes: 'Емоція одним словом' },
+      phases: [['Емоції щодо переходу на цифру', 45]], notes: 'Емоція одним словом' },
     { id: 'yellow', name: 'Жовтий капелюх', short: 'Плюси', focus: 'Плюси', sec: 60, bg: '#F2B705', ink: '#1A1500',
-      say: '«Маємо по 30 секунд на кожну подію. Спочатку: заради чого варто прийти на кінофестиваль? А тепер: що цікавого гості зможуть пережити разом на детективному квесті?»',
-      task: 'Лише переваги й вигоди. Критику відкладаємо до чорного капелюха.',
-      phases: [['Кінофестиваль: плюси', 30], ['Квест: плюси', 30]], notes: 'Найсильніші плюси' },
+      say: '«Які переваги отримає компанія, якщо інвестує в цифрову фотографію? Чому це може стати можливістю для розвитку?»',
+      task: 'Лише переваги й можливості. Критику відкладаємо до чорного капелюха.',
+      phases: [['Переваги цифрової стратегії', 60]], notes: 'Найсильніші переваги' },
     { id: 'black', name: 'Чорний капелюх', short: 'Мінуси', focus: 'Мінуси', sec: 60, bg: '#1E2026', ink: '#FFFFFF',
-      say: '«Що може зіпсувати враження від кінофестивалю? А що може піти не так під час квесту? Які ризики варто врахувати?»',
-      task: 'Ризики й слабкі місця обох подій.',
-      phases: [['Ризики обох подій', 60]], notes: 'Названі ризики' },
+      say: '«Які ризики має відмова від традиційного бізнесу? Що може статися, якщо компанія інвестує значні кошти в технологію, яка ще не гарантує прибутку?»',
+      task: 'Ризики й слабкі місця обох стратегій.',
+      phases: [['Ризики обох стратегій', 60]], notes: 'Названі ризики' },
     { id: 'green', name: 'Зелений капелюх', short: 'Ідеї', focus: 'Нові ідеї', sec: 75, bg: '#1F7F46', ink: '#FFFFFF',
-      say: '«Оберіть один із щойно названих мінусів. Як би ви його виправили? Маєте 20 секунд, щоб порадитися із сусідом. Потім послухаємо одну ідею для фестивалю й одну для квесту».',
-      task: 'Перетворюємо мінус на можливість. Критикувати ідеї поки що не можна.',
-      phases: [['Порада із сусідом', 20], ['Ідея для фестивалю й ідея для квесту', 55]], notes: 'Ваші ідеї' },
+      say: '«Як можна поєднати традиційну фотографію з цифровими технологіями? Запропонуйте одну альтернативну стратегію, яка допоможе Kodak адаптуватися до змін».',
+      task: 'Шукаємо нові варіанти, а не обираємо між двома. Критикувати ідеї поки що не можна.',
+      phases: [['Одна альтернативна стратегія', 75]], notes: 'Ваші ідеї' },
     { id: 'blue1', name: 'Синій капелюх', short: 'Підсумок', focus: 'Підбиття підсумків', sec: 90, bg: '#2F5FD0', ink: '#FFFFFF',
-      say: '«Тепер голосуємо ще раз, але вже з урахуванням усіх аргументів та запропонованих ідей. Порахуємо голоси й визначимо, яку подію обираємо. Який аргумент найбільше вплинув на ваш остаточний вибір?»',
-      task: 'Остаточне голосування, рішення й аргумент, який переконав.',
+      say: '«Тепер, врахувавши всі аргументи, оберіть остаточну стратегію. Голосуємо: зберегти традиційний бізнес чи прискорити цифрову трансформацію? Який аргумент найбільше вплинув на ваше рішення?»',
+      task: 'Остаточне голосування, рішення й аргумент, який переконав. Потім порівняйте з тим, що сталося з Kodak насправді.',
       phases: [['Голосування, рішення, аргумент', 90]], notes: 'Аргумент, який вплинув на вибір' }
   ];
-
   var N = HATS.length, LAST = N - 1, starts = [], PLAN = 0;
   function calc() { starts = []; PLAN = 0; HATS.forEach(function (h) { starts.push(PLAN); PLAN += h.sec; }); }
   calc();
@@ -245,7 +244,7 @@ button.step:hover { border-color: var(--muted); }
   function hatSvg() { return '<svg viewBox="0 0 64 48" width="34" height="26" aria-hidden="true"><rect x="17" y="5" width="30" height="28" rx="4" fill="var(--hat)"/><rect x="17" y="25" width="30" height="5" fill="rgba(0,0,0,.28)"/><rect x="6" y="31" width="52" height="9" rx="4.5" fill="var(--hat)"/></svg>'; }
   function topHTML(withTotal) {
     var msg = conn === 'lost' ? 'Зв’язок втрачено, відновлюємо…' : '';
-    return '<div class="top"><div class="brand">Ніч в університеті</div><div class="top-r"><span class="role">' + (isHost ? 'Ведучий' : 'Учасник') + '</span>' +
+    return '<div class="top"><div class="brand">Kodak: ціна інновацій</div><div class="top-r"><span class="role">' + (isHost ? 'Ведучий' : 'Учасник') + '</span>' +
       '<span id="peers"></span>' + (withTotal ? '<span>Загалом: <b id="total">0:00</b> з ' + mmss(PLAN) + '</span>' : '') +
       (isHost && withTotal ? '<label class="snd"><input type="checkbox" id="snd" ' + (sound ? 'checked' : '') + '> звук</label>' : '') +
       '</div></div><div class="status err" id="status">' + msg + '</div>';
@@ -261,9 +260,9 @@ button.step:hover { border-color: var(--muted); }
     var action = isHost
       ? '<div><button class="btn pri" data-act="start">Почати гру</button></div><p class="status">Ви ведете гру. Учасники відкривають звичайне посилання без ключа. Їм не потрібні акаунти.</p>'
       : '<p class="quote" style="border-color:var(--line)">Очікуємо, коли ведучий почне гру. Сторінка оновиться сама.</p>';
-    return topHTML(false) + '<div class="card hero"><div class="kicker">Гра на ' + (PLAN / 60) + ' хвилин · метод шести капелюхів</div><h1>Ніч в університеті</h1>' +
-      '<p class="quote">«Уявіть, що в п’ятницю ввечері університет у нашому розпорядженні до опівночі. Ми чекаємо 50 гостей, а в команді є 5 організаторів. Бюджету вистачить на одну подію. Що обираємо — кінофестиваль чи детективний квест-розслідування? Зараз усі разом приміряємо шість капелюхів і ухвалимо рішення».</p>' +
-      '<ul class="facts"><li>50 гостей</li><li>5 організаторів</li><li>до опівночі</li><li>бюджет на одну подію</li></ul>' + nameBox() +
+    return topHTML(false) + '<div class="card hero"><div class="kicker">Гра на ' + (PLAN / 60) + ' хвилин · метод шести капелюхів</div><h1>Kodak: ціна інновацій</h1>' +
+      '<p class="quote">«Уявіть, що ви входите до ради директорів компанії Kodak на початку 2000-х років. Протягом десятиліть Kodak була одним зі світових лідерів фотографічної індустрії, а основний прибуток їй давали фотоплівка, фотопапір та обладнання для традиційної фотографії. Але ринок змінюється: цифрові фотоапарати стають дедалі популярнішими, а споживачі поступово відмовляються від плівки. Є два варіанти: продовжувати захищати традиційний бізнес або інвестувати значні ресурси в цифрові технології, які можуть зробити основний продукт непотрібним. Ви маєте ухвалити рішення, від якого залежить майбутнє компанії».</p>' +
+      '<ul class="facts"><li>рада директорів</li><li>початок 2000-х</li><li>плівка чи цифра</li><li>одне рішення</li></ul>' + nameBox() +
       '<div class="tablewrap"><table class="route"><thead><tr><th class="m">Час</th><th>Капелюх</th><th>Фокус</th><th class="m">Таймер</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + action + '</div>';
   }
   function stepsHTML() {
@@ -291,24 +290,24 @@ button.step:hover { border-color: var(--muted); }
   function voteOpen(kind) { return S.st.phase === 'play' && (kind === 'v0' ? cs() <= 2 : cs() === LAST); }
   function bars(t) {
     var mx = Math.max(1, t.film, t.quest);
-    return '<div class="vrow"><span>Кінофестиваль</span><div class="vtrack"><i style="width:' + (t.film / mx * 100) + '%"></i></div><b>' + t.film + '</b></div>' +
-      '<div class="vrow"><span>Квест</span><div class="vtrack"><i style="width:' + (t.quest / mx * 100) + '%"></i></div><b>' + t.quest + '</b></div>';
+    return '<div class="vrow"><span>Традиційний бізнес</span><div class="vtrack"><i style="width:' + (t.film / mx * 100) + '%"></i></div><b>' + t.film + '</b></div>' +
+      '<div class="vrow"><span>Цифрова трансформація</span><div class="vtrack"><i style="width:' + (t.quest / mx * 100) + '%"></i></div><b>' + t.quest + '</b></div>';
   }
   function voteRow(kind, title, closedText) {
     var open = voteOpen(kind), t = S.t[kind], v = kind.slice(1), mine = me[kind], pick = '';
-    if (open) pick = '<div class="pick"><button data-act="myvote" data-v="' + v + '" data-k="1" aria-pressed="' + (mine === 1) + '">1 · Кінофестиваль</button><button data-act="myvote" data-v="' + v + '" data-k="2" aria-pressed="' + (mine === 2) + '">2 · Детективний квест</button></div>';
+    if (open) pick = '<div class="pick"><button data-act="myvote" data-v="' + v + '" data-k="1" aria-pressed="' + (mine === 1) + '">1 · Зберегти традиційний бізнес</button><button data-act="myvote" data-v="' + v + '" data-k="2" aria-pressed="' + (mine === 2) + '">2 · Прискорити цифрову трансформацію</button></div>';
     var off2 = '';
     if (open && isHost) {
       var o = S.off[kind];
-      off2 = '<div class="offl">У залі без телефонів:<span class="c">кіно <button data-act="offvote" data-v="' + v + '" data-k="film" data-d="-1" aria-label="Мінус кіно">−</button><b>' + o.film + '</b><button data-act="offvote" data-v="' + v + '" data-k="film" data-d="1" aria-label="Плюс кіно">+</button></span>' +
-        '<span class="c">квест <button data-act="offvote" data-v="' + v + '" data-k="quest" data-d="-1" aria-label="Мінус квест">−</button><b>' + o.quest + '</b><button data-act="offvote" data-v="' + v + '" data-k="quest" data-d="1" aria-label="Плюс квест">+</button></span></div>';
+      off2 = '<div class="offl">У залі без телефонів:<span class="c">плівка <button data-act="offvote" data-v="' + v + '" data-k="film" data-d="-1" aria-label="Мінус плівка">−</button><b>' + o.film + '</b><button data-act="offvote" data-v="' + v + '" data-k="film" data-d="1" aria-label="Плюс плівка">+</button></span>' +
+        '<span class="c">цифра <button data-act="offvote" data-v="' + v + '" data-k="quest" data-d="-1" aria-label="Мінус цифра">−</button><b>' + o.quest + '</b><button data-act="offvote" data-v="' + v + '" data-k="quest" data-d="1" aria-label="Плюс цифра">+</button></span></div>';
     }
     return '<div><div class="vtitle"><span>' + title + '</span><span class="status">' + (open ? 'відкрито' : closedText) + '</span></div>' + pick + bars(t) + off2 + '</div>';
   }
   function renderVotes() {
     var el = document.getElementById('votes'); if (!el || S.st.phase !== 'play') return;
     var c = S.counts, here = S.notes.filter(function (n) { return n.s === cs(); }).length;
-    el.innerHTML = '<div class="lbl">Голосування (кіно чи квест)</div><div class="status">Проголосували: початковий вибір ' + c.v0 + ', остаточний ' + c.v1 + ' · записів у всіх: ' + c.notes + ' (на цьому етапі ' + here + ')</div><div class="vrows">' +
+    el.innerHTML = '<div class="lbl">Голосування (плівка чи цифра)</div><div class="status">Проголосували: початковий вибір ' + c.v0 + ', остаточний ' + c.v1 + ' · записів у всіх: ' + c.notes + ' (на цьому етапі ' + here + ')</div><div class="vrows">' +
       voteRow('v0', 'Початковий вибір', 'закрито') + voteRow('v1', 'Остаточний вибір', 'відкриється на фіналі') + '</div>';
   }
   function renderFeed() {
@@ -332,21 +331,22 @@ button.step:hover { border-color: var(--muted); }
     var a1 = r.v1, verdict;
     if (a1.film + a1.quest === 0) verdict = 'Остаточне голосування не проводилось';
     else if (a1.film === a1.quest) verdict = 'Голоси розділились порівну';
-    else verdict = a1.film > a1.quest ? 'Рішення: кінофестиваль' : 'Рішення: детективний квест-розслідування';
+    else verdict = a1.film > a1.quest ? 'Рішення: зберегти традиційний бізнес' : 'Рішення: прискорити цифрову трансформацію';
     var shift = '';
-    if (r.v0.film + r.v0.quest > 0 && a1.film + a1.quest > 0) { var df = a1.film - r.v0.film, dq = a1.quest - r.v0.quest; shift = '<p class="task">Зміна після обговорення: кінофестиваль ' + (df > 0 ? '+' : '') + df + ', квест ' + (dq > 0 ? '+' : '') + dq + '.</p>'; }
+    if (r.v0.film + r.v0.quest > 0 && a1.film + a1.quest > 0) { var df = a1.film - r.v0.film, dq = a1.quest - r.v0.quest; shift = '<p class="task">Зміна після обговорення: традиційний бізнес ' + (df > 0 ? '+' : '') + df + ', цифра ' + (dq > 0 ? '+' : '') + dq + '.</p>'; }
     var nh = '';
     HATS.forEach(function (h, i) {
       var list = r.notes.filter(function (n) { return n.s === i; }); if (!list.length) return;
       nh += '<div class="lbl" style="margin-top:12px">' + h.name + (i === 0 ? ' · старт' : i === LAST ? ' · фінал' : '') + '</div><ul class="notelist">' + list.map(function (n) { return '<li>' + esc(n.t) + '<em>' + esc(n.name) + '</em></li>'; }).join('') + '</ul>';
     });
     var ctl = isHost ? '<div class="nav"><span></span><button class="btn pri" data-act="restart">Нова гра</button></div>' : '<p class="status">Дякуємо за гру. Нову гру запускає ведучий.</p>';
-    return topHTML(false) + '<div class="card hero"><div class="kicker">Гру завершено · Ніч в університеті · учасників: ' + r.n + '</div><h1>Підсумок гри</h1>' +
+    return topHTML(false) + '<div class="card hero"><div class="kicker">Гру завершено · Kodak: ціна інновацій · учасників: ' + r.n + '</div><h1>Підсумок гри</h1>' +
       '<div class="total"><div><div class="lbl">Всього витрачено на роздуми</div><div class="big">' + long(tot) + '</div></div><div class="cmp">≈ ' + (Math.round(tot / 6) / 10).toString().replace('.', ',') + ' хв · план ' + (PLAN / 60) + ' хв · ' + cmp + '</div></div>' +
       '<div class="tablewrap"><table class="route"><thead><tr><th>Етап</th><th class="m">План</th><th class="m">Факт</th><th class="m">Різниця</th></tr></thead><tbody>' + rows +
       '<tr><td><b>Разом</b></td><td class="m"><b>' + mmss(PLAN) + '</b></td><td class="m"><b>' + mmss(tot) + '</b></td><td class="m"></td></tr></tbody></table></div></div>' +
       '<div class="res2"><div class="card"><div class="lbl">Голосування до і після</div><div class="lbl" style="margin-top:10px">Початковий вибір</div>' + bars(r.v0) + '<div class="lbl" style="margin-top:14px">Остаточний вибір</div>' + bars(r.v1) + '<div class="verdict">' + verdict + '</div>' + shift + '</div>' +
-      '<div class="card"><div class="lbl">Записи команди</div>' + (nh || '<p class="empty">Записів немає.</p>') + '</div></div>' + ctl;
+      '<div class="card"><div class="lbl">Записи команди</div>' + (nh || '<p class="empty">Записів немає.</p>') + '</div></div>' +
+      '<div class="card hero"><div class="lbl">Що сталося насправді</div><p class="say">Першу цифрову камеру створив інженер Kodak Стівен Сассон ще 1975 року, але керівництво не поспішало розвивати цей напрям, щоб не підірвати прибутковий бізнес плівки. Kodak запізнилася з цифровою трансформацією: у січні 2012 року компанія подала заяву про банкрутство, а 2013 року вийшла з нього значно меншою, зосередившись на комерційному друку.</p><p class="task">Порівняйте з рішенням вашої групи: який аргумент міг би змінити хід історії Kodak?</p></div>' + ctl;
   }
 
   /* ---- render ---- */
