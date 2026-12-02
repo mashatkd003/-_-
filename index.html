@@ -117,6 +117,14 @@ button.step:hover { border-color: var(--muted); }
 .offl span.c { display: inline-flex; align-items: center; gap: 4px; }
 .offl button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
 .offl b { color: var(--fg); font-family: var(--f-mono); min-width: 1.4em; text-align: center; }
+.args { padding: 18px 22px; }
+.args h3 { font-size: 18px; margin-bottom: 4px; }
+.acols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.acol { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg); min-width: 0; }
+.acol .sw2 { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(128,128,128,.6); margin-right: 8px; vertical-align: -1px; }
+.acol ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.acol li em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) { .acols { grid-template-columns: 1fr; } }
 .nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
 .hero { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
@@ -278,7 +286,7 @@ button.step:hover { border-color: var(--muted); }
       ? '<div class="ctrl"><button class="btn pri" data-act="toggle" id="tg">Старт</button><button class="btn" data-act="reset">Скинути</button></div><label class="snd"><input type="checkbox" id="auto" ' + (S.st.auto ? 'checked' : '') + '> сам переходить до наступного капелюха</label>'
       : '<div class="status">Таймером керує ведучий, а капелюхи змінюються автоматично.</div>';
     var nav = isHost ? '<div class="nav"><button class="btn" data-act="prev"' + (i === 0 ? ' disabled' : '') + '>← Назад</button><button class="btn pri" data-act="next">' + (i === LAST ? 'Завершити гру' : 'Далі: ' + HATS[i + 1].name.toLowerCase() + ' →') + '</button></div>' : '';
-    return topHTML(true) + stepsHTML() +
+    return topHTML(true) + stepsHTML() + (i === LAST ? '<div class="card args" id="args"></div>' : '') +
       '<div class="card stage" style="--hat:' + h.bg + ';--hat-ink:' + h.ink + '">' +
       '<div class="band"><span class="badge">' + hatSvg() + '</span><div><h2>' + h.name + (i === 0 ? ' · старт' : i === LAST ? ' · фінал' : '') + '</h2><div class="sub">' + h.focus + ' · за планом ' + range(i) + '</div></div><div class="count">' + (i + 1) + ' з ' + N + '</div></div>' +
       '<div class="sbody"><div><div class="lbl">' + (isHost ? 'Що сказати аудиторії' : 'Що зараз відбувається') + '</div><p class="say">' + esc(h.say) + '</p><p class="task">' + esc(h.task) + '</p></div>' +
@@ -317,6 +325,16 @@ button.step:hover { border-color: var(--muted); }
       var mineN = me.ids.indexOf(n.id) > -1;
       return '<li class="fi"><span><span class="who">' + (mineN ? 'Ви' : esc(n.name)) + '</span>' + esc(n.t) + '</span>' + (mineN || isHost ? '<button data-act="delnote" data-n="' + n.id + '" aria-label="Видалити запис">×</button>' : '') + '</li>';
     }).join('') : '<li class="empty">Записів на цьому етапі ще немає.</li>';
+  }
+  function renderArgs() {
+    var el = document.getElementById('args'); if (!el || !S || S.st.phase !== 'play') return;
+    var cols = [[3, 'Аргументи «за» (жовтий капелюх)'], [4, 'Аргументи «проти» (чорний капелюх)'], [5, 'Ідеї (зелений капелюх)']];
+    el.innerHTML = '<h3>Що ви наприкінці написали: аргументи перед остаточним рішенням</h3><p class="status">Спираючись на ці записи, вирішіть, чи змінюється ваш вибір порівняно з початковим голосуванням.</p><div class="acols">' +
+      cols.map(function (c) {
+        var list = S.notes.filter(function (n) { return n.s === c[0]; });
+        return '<div class="acol"><div class="lbl"><span class="sw2" style="background:' + HATS[c[0]].bg + '"></span>' + c[1] + ' · ' + list.length + '</div><ul>' +
+          (list.length ? list.map(function (n) { return '<li>' + esc(n.t) + '<em>' + esc(n.name) + '</em></li>'; }).join('') : '<li class="empty">Записів немає.</li>') + '</ul></div>';
+      }).join('') + '</div>';
   }
   function renderPeers() { var el = document.getElementById('peers'); if (el) el.textContent = 'Онлайн: ' + S.online; }
   function doneHTML() {
@@ -359,7 +377,7 @@ button.step:hover { border-color: var(--muted); }
     var inp = document.getElementById('noteIn'); if (inp) inp.value = draft;
     updateUI(); renderDyn();
   }
-  function renderDyn() { if (!S) return; renderVotes(); renderFeed(); renderPeers(); }
+  function renderDyn() { if (!S) return; renderArgs(); renderVotes(); renderFeed(); renderPeers(); }
   function updateUI() {
     if (!S || S.st.phase !== 'play') return;
     var v = virt(), cur = v.s, h = HATS[cur], el = v.el[cur], dur = h.sec * 1000;
